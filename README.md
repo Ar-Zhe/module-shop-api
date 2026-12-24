@@ -79,7 +79,7 @@ dependencies {
 
 ## API 文档
 
-- [公共 API 开发者使用文档](docs/公共API-使用文档.md)：接入方式、三条硬规则、接口总览、事件、客户端扩展点、目录 / 访问策略、管理端扩展与鉴权。
+- [公共 API 开发者使用文档](docs/public-api.md)：接入方式、三条硬规则、接口总览、事件、客户端扩展点、目录 / 访问策略、管理端扩展与鉴权。
 - 文档正文覆盖 API 1.0–1.6；API 1.7 / 1.8 新增扩展点的准确签名请查看本仓库 JAR 内 `cn.autoforged.module_shop.api` 的公共类型与成员。
 
 ## 制品校验
@@ -98,7 +98,7 @@ dependencies {
 ├── LICENSE
 ├── README.md
 ├── docs/
-│   └── 公共API-使用文档.md
+│   └── public-api.md
 └── maven/
     └── cn/autoforged/module_shop/
         ├── module-shop-api-neoforge/2.0.0/
