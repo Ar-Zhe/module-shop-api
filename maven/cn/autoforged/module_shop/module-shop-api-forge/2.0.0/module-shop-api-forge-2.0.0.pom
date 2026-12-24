@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>cn.autoforged.module_shop</groupId>
+  <artifactId>module-shop-api-forge</artifactId>
+  <version>2.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>Module Shop Public API (Forge 1.20.1)</name>
+  <description>MIT-licensed compile-time public API for Module Shop addons on Minecraft 1.20.1 / Forge 47.4.9. The full Module Shop mod is not included.</description>
+  <url>https://github.com/Ar-Zhe/module-shop-api</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://github.com/Ar-Zhe/module-shop-api/blob/main/LICENSE</url>
+      <distribution>repo</distribution>
+      <comments>Applies only to API Components. The Module Shop mod itself is proprietary and is not distributed here.</comments>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>Ar-Zhe</id>
+      <name>Ar Zhe</name>
+      <url>https://github.com/Ar-Zhe</url>
+      <roles>
+        <role>maintainer</role>
+      </roles>
+    </developer>
+    <developer>
+      <id>ChatMiaoPT-Meow</id>
+      <name>ChatMiao</name>
+      <url>https://github.com/ChatMiaoPT-Meow</url>
+      <roles>
+        <role>maintainer</role>
+      </roles>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/Ar-Zhe/module-shop-api.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/Ar-Zhe/module-shop-api.git</developerConnection>
+    <url>https://github.com/Ar-Zhe/module-shop-api</url>
+    <tag>v2.0.0</tag>
+  </scm>
+
+  <properties>
+    <moduleShop.modVersion>2.0.0</moduleShop.modVersion>
+    <moduleShop.apiVersion>1.8.0</moduleShop.apiVersion>
+    <moduleShop.platform>Minecraft 1.20.1 / Forge 47.4.9</moduleShop.platform>
+  </properties>
+</project>
