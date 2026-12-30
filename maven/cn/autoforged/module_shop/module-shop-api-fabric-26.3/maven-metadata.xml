@@ -3,11 +3,12 @@
   <groupId>cn.autoforged.module_shop</groupId>
   <artifactId>module-shop-api-fabric-26.3</artifactId>
   <versioning>
-    <latest>2.1.0</latest>
-    <release>2.1.0</release>
+    <latest>2.1.2</latest>
+    <release>2.1.2</release>
     <versions>
       <version>2.1.0</version>
+      <version>2.1.2</version>
     </versions>
-    <lastUpdated>20261229232944</lastUpdated>
+    <lastUpdated>20261230005702</lastUpdated>
   </versioning>
 </metadata>

@@ -1,13 +1,12 @@
-# Module-Shop 公共 API · 开发者使用文档（API 1.9.0）
+# Module-Shop 公共 API · 开发者使用文档（API 1.10.0）
 
 > 授权：本公共 API 文档及公开 API 组件（`cn.autoforged.module_shop.api.**`，不含 `api.internal`）按 [MIT License](../LICENSE) 发布；基于官方 API 开发的第三方附属可自由选择许可证。本仓库仅分发 API Components；完整模组本体的授权与分发不包含在本仓库中。
 >
-> **小组件与首页扩展专册**：准备开发首页小组件（`HomeWidget` / `HomeWidgetKit`）、首页大卡片展位（`HomeSpotlightApi`）或拓展目录后台管理页的作者，请配合阅读 [home-widgets-guide.md](home-widgets-guide.md)。  
-> **液态玻璃 UI 设计规范**：开发任意附属界面、弹窗或小组件前，请务必先阅读 [ui-design-spec.md](ui-design-spec.md)（Apple WWDC25 五层级液态玻璃、`8u` 同心 `R20/R12/R6` 栅格与双色对比度标准）。
+> **小组件与首页扩展专册**：准备开发首页/个人总览小组件（`HomeWidget` / `HomeWidgetKit`）、首页大卡片展位（`HomeSpotlightApi`）或拓展目录后台管理页的作者，请配合阅读 [home-widgets-guide.md](home-widgets-guide.md)。  
+> **液态玻璃 & 空间玻璃 UI 设计规范**：开发任意附属界面、弹窗或小组件前，请务必先阅读 [ui-design-spec.md](ui-design-spec.md)（含设计思路、L0–L3 光学分层、iOS 26 五层级液态玻璃、visionOS 实景透视空间玻璃、`8u` 同心栅格与 AI 编码代理速查协议）。
 
-> 当前版本：Module-Shop **2.1.0**，公共 API **1.9.0**（运行期校验请使用 `ApiVersion.atLeast(1, 9)`），对应 Minecraft **1.21.1 / NeoForge 21.1.248**。  
-> **多平台说明**：本仓库同时分发 Minecraft 1.21.1 / NeoForge 21.1.248、1.20.1 / Forge 47.4.9、26.3 / NeoForge 26.3.0.119 与 26.3 / Fabric Loader 0.19.5+ 的 API 1.9.0 制品。本文以 NeoForge 1.21.1 的接口与依赖示例为主；各平台 Maven 坐标与客户端编译前置见仓库 [README](../README.md)。
->
+> 当前版本：Module-Shop **2.1.2**，公共 API **1.10.0**（运行期校验请使用 `ApiVersion.atLeast(1, 10)`；1.10.0 保持对 `1.x` / `1.9.0` 附属 100% 二进制与源码兼容），对应 Minecraft **1.21.1 / NeoForge 21.1.248**。
+> **多平台说明**：本仓库同时分发 Minecraft 1.21.1 / NeoForge 21.1.248、1.20.1 / Forge 47.4.9、26.3 / NeoForge 26.3.0.119 与 26.3 / Fabric Loader 0.20.1 的 API 1.10.0 制品。本文以 NeoForge 1.21.1 的接口与依赖示例为主；各平台 Maven 坐标与客户端编译前置见仓库 [README](../README.md)，按功能域（星币、邮件、小组件、UI 规范等）速查请见 [api-guide-by-category.md](api-guide-by-category.md)。  
 > 版本演进：
 > - `1.1.0`：客户端侧栏扩展点 `ShopModules`（第 10 节）
 > - `1.2.0`：`ShopTheme` 7 套动态皮肤、渐变端点、柔光与弹窗底板（第 10 节）
@@ -16,13 +15,14 @@
 > - `1.6.0`：稳定条目 ID、商品目录 `ShopCatalogApi`、访问策略 `ShopAccessPolicy`、管理按钮 `AdminExtensions` 与鉴权 `AdminAuthApi`（第 11、12 节）
 > - `1.7.0`：管理页内嵌模块 `AdminExtensions.registerAdminPage`（第 12 节）
 > - `1.8.0`：商品双正交身份 `EntryKey` / `BlueprintKey`、展示覆写 `ItemPresentationApi`、统一右键菜单与多选 `ItemContextMenuApi`、浮层 `ShopOverlayApi`、SHA-256 媒体库 `ShopMediaApi` 与模板扩展 `TemplateExtensionApi`（第 13 节）
-> - **`1.9.0`（当前）**：发现首页 / 个人页模块化小组件 `HomeWidget` / `HomeWidgets` / `HomeWidgetKit`、首页大卡片活动展位 `HomeSpotlightApi`（第 13 节）、**`ShopTheme` Apple WWDC25 五层级液态玻璃表面绘制 API 与 `8u` 同心栅格常量 / 四档字重（第 9 节）**、拓展目录管理入口 `AdminExtensions.exposeInDirectory`（第 11 节）、购物城只读分类 `ShopCatalogApi.categories/entryCategoryIds` 与防套利资格校验 `QuoteEligibility`（第 10 节）、可插拔经济引擎钩子 `api.eco.*` 与出货结算完成事件 `ShippingSettledEvent`（第 14 节）
+> - `1.9.0`：发现首页 / 个人页模块化小组件 `HomeWidget` / `HomeWidgets` / `HomeWidgetKit`、首页大卡片活动展位 `HomeSpotlightApi`（第 13 节）、**`ShopTheme` Apple WWDC25 五层级液态玻璃表面绘制 API 与 `8u` 同心栅格常量 / 四档字重（第 9 节）**、拓展目录管理入口 `AdminExtensions.exposeInDirectory`（第 11 节）、购物城只读分类 `ShopCatalogApi.categories/entryCategoryIds` 与防套利资格校验 `QuoteEligibility`（第 10 节）、可插拔经济引擎钩子 `api.eco.*` 与出货结算完成事件 `ShippingSettledEvent`（第 14 节）
+> - **`1.10.0`（当前）**：类 iOS WidgetKit 声明式自动小组件规范——新增 `HomeWidget.Surface`（发现首页 / 个人档案与资产中枢双画布自由投放）、`HomeWidget.Category`（六大语义分类与默认画布自动路由）、`supportedSurfaces()` / `defaultSurfaces()` / `defaultSizeFor(Surface)` / `description()` / `Context.surface()`、`HomeWidgets.visibleFor(Surface)` 与 `HomeWidgetKit.emptyState(...)`；宿主自动按声明严筛尺寸菜单与跨画布一键投放（第 13 节）
 
 ---
 
 ## 1. 接入方式（无需访问闭源主模组源码）
 
-第三方附属只需在编译期引入公开 MIT API 制品即可完成全部开发与测试，运行期由玩家/服务器安装的完整 `Module-Shop 2.1.0+` 提供实现：
+第三方附属只需在编译期引入公开 MIT API 制品即可完成全部开发与测试，运行期由玩家/服务器安装的完整 `Module-Shop 2.1.2+` 提供实现：
 
 ### 方式 A：通过公开 Maven 仓库依赖（推荐）
 
@@ -34,18 +34,18 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'cn.autoforged.module_shop:module-shop-api-neoforge:2.1.0'
+    compileOnly 'cn.autoforged.module_shop:module-shop-api-neoforge:2.1.2'
 }
 ```
 
 ### 方式 B：本地 `libs/` 引入 API JAR + 源码 Javadoc 包
 
-从官方 Release 或公开 API 仓库下载 `module_shop-2.1.0-api.jar`（以及可选的 `module_shop-2.1.0-api-sources.jar` 供 IDE 查看完整中文 Javadoc），放入工程 `libs/`：
+从官方 Release 或公开 API 仓库下载 `module-shop-api-neoforge-2.1.2.jar`（以及可选的 `module-shop-api-neoforge-2.1.2-sources.jar` 供 IDE 查看完整中文 Javadoc），放入工程 `libs/`：
 
 ```groovy
 dependencies {
-    compileOnly files('libs/module_shop-2.1.0-api.jar')
-    testImplementation files('libs/module_shop-2.1.0-api.jar')
+    compileOnly files('libs/module-shop-api-neoforge-2.1.2.jar')
+    testImplementation files('libs/module-shop-api-neoforge-2.1.2.jar')
 }
 ```
 
@@ -57,7 +57,7 @@ dependencies {
 [[dependencies.your_addon]]
     modId="module_shop"
     type="required"
-    versionRange="[2.1.0,)"
+    versionRange="[2.1.2,)"
     ordering="AFTER"
     side="BOTH"
 ```
@@ -167,7 +167,7 @@ ModuleShopApi.history().record(uuid, "my_addon_buy", "我的附属", -200L, "兑
 - ❌ 不要尝试引用 `ShopManager`、`ShopSavedData`、`PlayerAccount`、`ClientShopData` 等闭源内部类（不在 `-api.jar` 中，无兼容保证）。
 - ❌ **严禁在专用服务端（Dedicated Server）加载 `api.client.**` 或 `io.github.humbleui.skija.*` 类**：客户端注册必须隔离在独立的 `@EventBusSubscriber(..., value = Dist.CLIENT)` 类中。
 - ❌ 不要在 `PriceQuoteModifier.quote` 或 `ShippingModifier.evaluate` 中执行扣专注点、改库存等副作用（预览与快照会高频调用；副作用必须放到 `onUnitAccepted` 或 `afterSettle`）。
-- ❌ 不要用编译期常量 `ApiVersion.API_VERSION` 做运行期版本判断（`javac` 会内联常量）；请使用 `ApiVersion.atLeast(1, 9)`。
+- ❌ 不要用编译期常量 `ApiVersion.API_VERSION` 做运行期版本判断（`javac` 会内联常量）；请使用 `ApiVersion.atLeast(1, 10)`。
 
 ---
 
@@ -209,12 +209,12 @@ ShopModules.registerPage("my_addon_main",
 ```
 
 - **`AddonPageHost`**：提供 `screen()`、`font()`、`registerInput(EditBox)`、`textTooltip(Component)`、`balance()`、`currencyName()`、`items()`（物品图标层）、`physicalCurrencyEnabled()` / `activeCurrency()` / `activeBalance()`，以及 **`openModule(String moduleId)`**（支持内置模块键如 `"home"` / `"personal"` / `"extensions"` / `"mall"` / `"daily"` / `"buyback"` 及任意附属注册 ID）。
-- **Apple WWDC25 五层级液态玻璃 `ShopTheme`（API 1.9 全面升级）**：
-  - 2.1.0 已统一为浅色 / 深色双态 + 5 套官方液态玻璃壁纸（含「实景透视」实时 3D 游戏背景）+ 双层自定义壁纸；请每帧实时读取 `ShopTheme.text()` / `text2()` / `text3()` / `dark()` 与 `ShopTheme.adaptiveAccent(color)`，勿缓存到静态字段。
+- **Apple WWDC25 五层级液态玻璃 & visionOS 实景空间玻璃 `ShopTheme`（API 1.9 / 2.1.1 光学强化）**：
+  - 2.1.x 已统一为浅色 / 深色双态 + 5 套官方液态玻璃壁纸（含「实景透视」实时 3D 游戏背景）+ 双层自定义壁纸；请每帧实时读取 `ShopTheme.text()` / `text2()` / `text3()` / `dark()` 与 `ShopTheme.adaptiveAccent(color)`（2.1.1 强化为深色提亮 `46%`、浅色压实 `38%`，稳过 WCAG 2.1 AA），勿缓存到静态字段。
   - **四档字重**：`ShopTheme.regular()`（400）、`medium()`（500）、`semibold()`（600）、`bold()`（700），配合 `V2.text / medium / semibold / bold`。
   - **8u 同心栅格常量**：`ShopTheme.WINDOW_RADIUS` (`20`)、`GAP` (`8`)、`CARD_R` (`12`)、`STAGE_PAD` (`6`)、`STAGE_CARD_R` (`6`)、`CTRL_GAP` (`5`)、`DOCK_H` (`24`)。
-  - **五层级玻璃表面绘制**：`glassPill`（Tier 1 悬浮胶囊）、`clearCard`（Tier 2 清透卡）、`glassCard`（Tier 3 柔雾卡）、`contentStage` + `stageCard`（Tier 4 统一舞台与内层轻卡，杜绝玻璃叠玻璃）、`popupPanel` / `dialogPanel`（Tier 5 强隔离弹窗）。
-  - 完整排版规范、布局模板与严禁反模式请见专册：[ui-design-spec.md](ui-design-spec.md)。
+  - **五层级玻璃表面绘制 + visionOS 自动承接**：`glassPill`（Tier 1 悬浮胶囊）、`clearCard`（Tier 2 清透卡）、`glassCard`（Tier 3 柔雾卡）、`contentStage` + `stageCard`（Tier 4 统一舞台与内层轻卡，杜绝玻璃叠玻璃）、`popupPanel` / `dialogPanel`（Tier 5 强隔离弹窗）。当玩家切换至「实景透视」壁纸时，`clearCard` / `glassCard` / `contentStage` 会自动转为 visionOS 内嵌凹槽（`spatialWell`），第三方附属无需任何额外判断即可原生适配。
+  - 完整设计思路、L0–L3 光学分层、弹窗/容器规范与 AI 速查决策树请见专册：[ui-design-spec.md](ui-design-spec.md)。
 - **UI v2 绘制套件（已打入 `-api.jar`）**：`V2`（含 `V2.footInStage`、`V2.segmentedRight`、`V2.tag`、`V2.button`）、`Draw`、`Text`、`ListTable`、`ItemOverlay`、`ItemNames`、`SkiaTextField`、`ScrollController`、`Button`、`Motion`。
 
 ---
