@@ -5,7 +5,7 @@
 > **小组件与首页扩展专册**：准备开发首页/个人总览小组件（`HomeWidget` / `HomeWidgetKit`）、首页大卡片展位（`HomeSpotlightApi`）或拓展目录后台管理页的作者，请配合阅读 [home-widgets-guide.md](home-widgets-guide.md)。  
 > **液态玻璃 & 空间玻璃 UI 设计规范**：开发任意附属界面、弹窗或小组件前，请务必先阅读 [ui-design-spec.md](ui-design-spec.md)（含设计思路、L0–L3 光学分层、iOS 26 五层级液态玻璃、visionOS 实景透视空间玻璃、`8u` 同心栅格与 AI 编码代理速查协议）。
 
-> 当前版本：Module-Shop **2.1.2**，公共 API **1.10.0**（运行期校验请使用 `ApiVersion.atLeast(1, 10)`；1.10.0 保持对 `1.x` / `1.9.0` 附属 100% 二进制与源码兼容），对应 Minecraft **1.21.1 / NeoForge 21.1.248**。
+> 当前版本：Module-Shop **2.1.2 / 2.1.3**，公共 API **1.10.0**（2.1.3 与 2.1.2 公共 API 字节码 100% 一致，Maven 坐标继续使用 `2.1.2`；运行期校验请使用 `ApiVersion.atLeast(1, 10)`；1.10.0 保持对 `1.x` / `1.9.0` 附属 100% 二进制与源码兼容），对应 Minecraft **1.21.1 / NeoForge 21.1.248**。
 > **多平台说明**：本仓库同时分发 Minecraft 1.21.1 / NeoForge 21.1.248、1.20.1 / Forge 47.4.9、26.3 / NeoForge 26.3.0.119 与 26.3 / Fabric Loader 0.20.1 的 API 1.10.0 制品。本文以 NeoForge 1.21.1 的接口与依赖示例为主；各平台 Maven 坐标与客户端编译前置见仓库 [README](../README.md)，按功能域（星币、邮件、小组件、UI 规范等）速查请见 [api-guide-by-category.md](api-guide-by-category.md)。  
 > 版本演进：
 > - `1.1.0`：客户端侧栏扩展点 `ShopModules`（第 10 节）

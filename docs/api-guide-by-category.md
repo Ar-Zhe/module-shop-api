@@ -1,6 +1,6 @@
-# Module-Shop API 分类型调用指南（v2.1.2 / API 1.10.0）
+# Module-Shop API 分类型调用指南（v2.1.2 / 2.1.3 · API 1.10.0）
 
-> 适用版本：**Module-Shop 2.1.2** · 公共 MIT API：**1.10.0**（运行期请使用 `ApiVersion.atLeast(1, 10)` 检测；`1.x` 主版本内保持 100% 二进制与源码向后兼容）
+> 适用版本：**Module-Shop 2.1.2 / 2.1.3** · 公共 MIT API：**1.10.0**（2.1.3 与 2.1.2 公共 API 字节码 100% 一致，编译期统一依赖 Maven `2.1.2`；运行期请使用 `ApiVersion.atLeast(1, 10)` 检测，`1.x` 主版本内保持 100% 二进制与源码向后兼容）
 > 许可边界：主模组本体为 All Rights Reserved；公共 API 组件（`cn.autoforged.module_shop.api.**`，不含 `api.internal`）及随 API 分发的 UI 适配套件与本文档均按 **MIT License** 开放，第三方附属可自由选择许可证。
 
 ---

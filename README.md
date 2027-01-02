@@ -4,16 +4,18 @@ Module Shop 面向第三方附属开发者的独立、公开 API 仓库。
 
 本仓库仅分发 **API Components**：公共接口、事件、DTO、随 API 制品分发的辅助 UI 适配类与公开 API 文档。上述内容均按 [MIT License](LICENSE) 授权，可自由用于商业或非商业附属开发；第三方附属可自行选择许可证。Module Shop 完整模组本体采用 All Rights Reserved，不包含在本仓库中，也不由本仓库的 Maven 坐标提供。
 
-## 当前版本（2.1.2）
+## 当前版本（2.1.2 · 100% 兼容 Module-Shop 2.1.3）
 
 | Module-Shop 模组 | Minecraft / 平台 | 公共 API | Maven groupId | Maven artifactId | Maven version |
 | --- | --- | --- | --- | --- | --- |
-| 2.1.2 | 1.21.1 / NeoForge 21.1.248 | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-neoforge` | `2.1.2` |
-| 2.1.2 | 1.20.1 / Forge 47.4.9 | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-forge` | `2.1.2` |
-| 2.1.2 | 26.3 / NeoForge 26.3.0.119 | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-neoforge-26.3` | `2.1.2` |
-| 2.1.2 | 26.3 / Fabric Loader 0.20.1（Fabric API 0.170.0+26.3） | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-fabric-26.3` | `2.1.2` |
+| 2.1.2 / 2.1.3 | 1.21.1 / NeoForge 21.1.248 | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-neoforge` | `2.1.2` |
+| 2.1.2 / 2.1.3 | 1.20.1 / Forge 47.4.9 | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-forge` | `2.1.2` |
+| 2.1.2 / 2.1.3 | 26.3 / NeoForge 26.3.0.119 | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-neoforge-26.3` | `2.1.2` |
+| 2.1.2 / 2.1.3 | 26.3 / Fabric Loader 0.20.1（Fabric API 0.170.0+26.3） | 1.10.0 | `cn.autoforged.module_shop` | `module-shop-api-fabric-26.3` | `2.1.2` |
 
-模组版本与 `ApiVersion.API_VERSION` 相互独立；2.1.2 对应的公共 API 为 **1.10.0**（运行期请使用 `ApiVersion.atLeast(1, 10)` 检测，1.x 主版本内 100% 向后兼容 `1.9.0` 及更早附属）。这些制品是供附属模组**编译期**使用的 API JAR，不是可单独运行的模组；运行期由玩家或服务器已安装的对应平台完整 Module-Shop 2.1.2 提供实现。
+模组版本与 `ApiVersion.API_VERSION` 相互独立；**2.1.2 与 2.1.3 对应的公共 API 均为 `1.10.0`**（运行期请使用 `ApiVersion.atLeast(1, 10)` 检测，1.x 主版本内 100% 向后兼容 `1.9.0` 及更早附属）。这些制品是供附属模组**编译期**使用的 API JAR，不是可单独运行的模组；运行期由玩家或服务器已安装的对应平台完整 Module-Shop 2.1.2 / 2.1.3 提供实现。
+
+> **2.1.3 兼容说明**：`Module-Shop 2.1.3` 仅包含本体前端多选与单购弹窗互斥修复、购物城整模组导入批次/总池上限拆分与顶栏窄宽图标细节打磨，**四平台公共 API（1.10.0）字节码与源码较 `2.1.2` 100% 零变动**。为保持 Maven 仓库精简与元数据稳定，本仓库不重复发布 `2.1.3` 坐标；面向 `2.1.2` 或 `2.1.3` 的第三方附属统一继续依赖下方 `2.1.2` Maven 坐标即可，无需重新编译。
 
 > **artifactId 说明**：NeoForge 1.21.1 与 Forge 1.20.1 保留自 2.0.0 起使用的短名称 `module-shop-api-neoforge` / `module-shop-api-forge`。Minecraft 26.3 平台把版本标识带入 artifactId，避免与 1.21.1 的同名 NeoForge 制品混淆。同一版 Maven 依赖请按实际游戏版本与加载器四选一，不要混用。
 
